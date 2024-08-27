@@ -1,4 +1,23 @@
-## Installation and deployplent
+# Clone Repository
+First, clone the repository where the CCIPS application and configurations are stored. Use the following command:
+```bash
+git clone https://github.com/Networks-it-uc3m/netconf-sdn-controller.git
+```
+# Initial Setup Steps
+Before proceeding with the configuration and deployment of IPsec tunnels, ensure that the necessary .oar file for the ONOS application is available. This file is required to run the CCIPS application on ONOS. If modifications have been made to the source code, or if the .oar file is not present in the build/Onos directory, follow these steps:
+
+1. Navigate to the **/src** directory where the source code for the CCIPS application is located.
+
+2. Run the following Maven command to clean and build the project. This will compile the source code and package it into the .oar file.
+```bash
+mvn clean install
+```
+3. After the build is complete, a **/target** directory will be created within the src directory. The file ccips-app-1.0-SNAPSHOT.oar will be located in this directory.
+4. Copy the ccips-app-1.0-SNAPSHOT.oar file from the **/target** directory to the **/build/Onos** directory. This is where the Docker image for ONOS will pick it up for internal installation.
+```bash
+rm -f build/Onos/ccips-app-1.0-SNAPSHOT.oar
+cp src/target/ccips-app-1.0-SNAPSHOT.oar build/Onos/
+```
 
 # Build docker images
 Before deploying the different network scenarios, it’s essential to build the required Docker images. This includes the ONOS image and the standalone agent images based on the Netopeer2 platform.
