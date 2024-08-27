@@ -34,9 +34,8 @@ docker-compose up
 # Add Netconf Devices (Agents)
 Once the network scenarios (H2H or G2G) are deployed, the next step is to configure the Netconf devices (agents) so that the ONOS controller can manage them. This requires providing ONOS with information about how to connect to each device, including details like IP address, port, username, and password. Additionally, you need to specify which driver ONOS should use to interact with the device.
 
-Each scenario (H2H or G2G) has its own netconf-cfg.json configuration file, located within the respective scenario folder. Make sure to use the correct configuration file depending on the scenario you are deploying:
-* For H2H: Navigate to the netconf-scenarios/h2h folder.
-* For G2G: Navigate to the netconf-scenarios/g2g folder.
+> [!IMPORTANT]
+>Each scenario (H2H or G2G) has its own netconf-cfg.json configuration file, located within the respective scenario folder. Make sure to use the correct configuration file depending on the scenario you are deploying.
 
 Once you are in the appropriate folder, you can send the Netconf configuration to ONOS by running the following curl command:
 ```bash
@@ -62,7 +61,10 @@ Here is an example of a netconf-cfg.json file that illustrates how to define a N
   }
 }
 ```
-### Create tunnel H2H
+# Create IPsec tunnel
+The next step is to establish an IPsec tunnel to secure communication between agents
+## H2H
+For the H2H scenario, an IPsec tunnel is created between two hosts. The HTTP POST request specifies both the control and data IP addresses. The control IP addresses are used for communication between ONOS and the agents, while the data IP addresses are the ones used for traffic between the hosts. Additionally, the request includes the encryption algorithm, integrity checks, and the soft and hard limits for data, packets, and time. Submit the following HTTP POST request to create the tunnel:
 ```bash
 curl -X POST http://localhost:8181/onos/ccips \
 -H "Content-Type: application/json" \
@@ -84,7 +86,9 @@ curl -X POST http://localhost:8181/onos/ccips \
 }' -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Create tunnel G2G
+## G2G
+For the G2G scenario, the IPsec tunnel is created between two gateways. In this case, the request not only includes control and data IP addresses, but also the subnets between which the tunnel will be established.
+Submit the following HTTP POST request to establish the tunnel:
 ```bash
 curl -X POST http://localhost:8181/onos/ccips \
 -H "Content-Type: application/json" \
