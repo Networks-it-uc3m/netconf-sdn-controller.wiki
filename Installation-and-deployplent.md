@@ -93,6 +93,108 @@ http://localhost:8181/onos/v1/network/configuration \
   }
 }
 ```
+### Create tunnel H2H
+```bash
+curl -X POST http://localhost:8181/onos/ccips \
+-H "Content-Type: application/json" \
+-d '{
+  "ipData1": "172.20.0.2",
+  "ipControl1": "172.20.0.2",
+  "ipData2": "172.20.0.3",
+  "ipControl2": "172.20.0.3",
+  "encAlg": "des-cbc",
+  "intalg": "md5",
+  "nBytesSoft": "1000000",
+  "nPacketsSoft": "10000",
+  "nTimeSoft": "30",
+  "nTimeIdleSoft": "100000",
+  "nBytesHard": "20000000000",
+  "nPacketsHard": "200000000",
+  "nTimeHard": "3000000",
+  "nTimeIdleHard": "12000"
+}' -w "\n%{http_code}\n" --user onos:rocks
+```
 
+### Create tunnel G2G
+```bash
+curl -X POST http://localhost:8181/onos/ccips \
+-H "Content-Type: application/json" \
+-d '{
+  "ipData1": "172.20.0.2",
+  "ipControl1": "172.20.0.2",
+  "ipData2": "172.20.0.3",
+  "ipControl2": "172.20.0.3",
+  "encAlg": "des-cbc",
+  "intalg": "md5",
+  "nBytesSoft": "1000000",
+  "nPacketsSoft": "10000",
+  "nTimeSoft": "30",
+  "nTimeIdleSoft": "100000",
+  "nBytesHard": "20000000000",
+  "nPacketsHard": "200000000",
+  "nTimeHard": "3000000",
+  "nTimeIdleHard": "12000"
+}' -w "\n%{http_code}\n" --user onos:rocks
+```
+
+### Check ipsec SA configuration
+```bash
+curl -X GET http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
+```
+
+### Delete Ipsec SA
+```bash
+curl -X DELETE http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
+```
+
+### Check stored configurations
+```bash
+curl -X GET http://localhost:8181/onos/ccips -w "\n%{http_code}\n" --user onos:rocks
+```
+
+```
+
+## Certificates
+
+### Upload new certificate
+```bash
+curl -X POST http://localhost:8181/onos/ccips/certificate -H "content-type:application/json" -d @{Certificate_file} -w "\n%{http_code}\n" --user onos:rocks
+```
+
+### Check Certificate
+```bash
+curl -X GET http://localhost:8181/onos/ccips/certificate/{Certificate_UUID} -w "\n%{http_code}\n" --user onos:rocks
+```
+
+### Check All Certificates
+```bash
+curl -X GET http://localhost:8181/onos/ccips/certificate -w "\n%{http_code}\n" --user onos:rocks
+```
+
+
+
+
+
+# Tunnel Test
+
+### Test connectivity between agents
+```bash
+docker exec -it agentspirs1 bash
+```
+```bash
+apt install iputils-ping
+```
+```bash
+ping [ip_agentspirs2]
+```
+
+
+### Capture packets with tcpdump
+```bash
+docker exec -it agentspirs2 bash
+```
+```bash
+apt install tcpdump
+```
 ## Deploy H2H (Host-to-host) scenario
 ## Deploy G2G (Gateway-to-Gateway)
