@@ -5,7 +5,9 @@ This page provides an overview of how to contribute to the development of the CC
 * Git for version control.
 * Docker for container management and testing.
 
-## Understanding Netconf in ONOS [link](https://wiki.onosproject.org/display/ONOS/NETCONF)
+## Understanding Netconf in ONOS <img src="https://wiki.onosproject.org/favicon.ico" alt="ONOS Logo" width="30"/> 
+[link](https://wiki.onosproject.org/display/ONOS/NETCONF)
+
 ![s](https://docs.google.com/drawings/d/1_MH8iTJ8Lm6uMcndp2m0AaX8aGaGSUVfqa0vxASsf4Q/pub?w=960&h=720)
 ## Creating a Test Application, REST API, and CLI for ONOS [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
 
@@ -13,6 +15,6 @@ This page provides an overview of how to contribute to the development of the CC
 ### Adding REST API:
 ### Adding CLI Commands:
 
-## Class Structure Overview
+## Class Structure Overview    
 
 ## Compilation and Testing Workflow
