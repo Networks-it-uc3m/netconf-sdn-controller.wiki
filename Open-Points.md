@@ -1,4 +1,3 @@
-# Open points
 1. Compatibility with other Protocols
 
 Exploring the integration of OpenFlow to manage not only security configurations but also broader network administration, such as routing and traffic control, would enhance the current system’s capabilities.
