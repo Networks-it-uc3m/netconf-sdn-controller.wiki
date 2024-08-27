@@ -7,12 +7,6 @@ To build the ONOS Docker image, navigate to the [build directory](https://github
 docker build -t onos_ccips:latest .
 ```
 
-### Run the Onos container
-After building the image, run the ONOS container, exposing several ports for communication:
-```bash
-sudo docker run --rm --init --network=custom_bridge -p 8181:8181 -p 6640:6640 -p 8101:8101 -p 6633:6633 -p 6653:6653 -p 9876:9876 onos_ccips:2.7.0
-```
-
 # New Netopeer2
 
 ### Build the Netopeer2 Docker image
@@ -32,24 +26,14 @@ docker push juancarlosvillenmolina/netopeer2:1.0.0
 - utils.c (add a ;)
 - Dockerfile
 
-### Create networks and custom bridges
-```bash
-docker network create network1
-docker network create network2
-docker network create custom_bridge
-```
 
 ### Build agent images
+To build the agent image, navigate to the [build directory]() and run:
 ```bash
 docker build -t agent:latest .
 ```
 
-
-### Option1 :generate Docker-compose, generate netconf-cfg and Bring up the agents with Docker Compose:
-```bash
-python3 up_docker_compose_netconf-cfg.py
-```
-### Option 2: Bring up the agents with Docker Compose
+### Bring up the agents with Docker Compose
 ```bash
 docker-compose up
 ```
