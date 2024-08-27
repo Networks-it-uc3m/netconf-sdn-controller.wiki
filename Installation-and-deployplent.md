@@ -2,5 +2,5 @@
 
 
 
-##Deploy H2H (Host-to-host) scenario
-##Deploy G2G (Gateway-to-Gateway)
+## Deploy H2H (Host-to-host) scenario
+## Deploy G2G (Gateway-to-Gateway)
