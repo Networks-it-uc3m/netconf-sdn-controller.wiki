@@ -2,7 +2,7 @@
 
 
 ### Build the Onos Docker image
-To build the ONOS Docker image, navigate to the [build directory](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build) and run:
+To build the ONOS Docker image, navigate to the [build directory](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos) and run:
 ```bash
 docker build -t onos_ccips:latest .
 ```
