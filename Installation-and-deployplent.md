@@ -35,7 +35,13 @@ docker build -t agent:latest .
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 # Deploy
-Once the Docker images are successfully built, you can move on to deploying the different network scenarios. Each scenario (H2H and G2G) represents different network configurations and use cases.
+Once the Docker images are successfully built, you can move on to deploying the different network scenarios. Each scenario (H2H and G2G) represents different network configurations and use cases. The deployment is managed using docker-compose, which launches both the ONOS controller and the agents. Each component (ONOS and the agents) uses its own separate Docker image, ensuring that they are configured and run independently but are still able to communicate within the defined network.
+
+> [!IMPORTANT]
+> When the ONOS Docker container is launched, the necessary Netconf bundles will be automatically activated within ONOS. Additionally, the CCIPS application will be installed and activated, enabling ONOS to manage the devices and set up IPsec tunnels based on the configuration provided.
+
+
+
 ## Deploy H2H (Host-to-host) scenario
 The Host-to-Host (H2H) scenario involves two host devices communicating directly with each other via ONOS and the Netopeer2 agents. The necessary Docker networks and exposed ports will be automatically configured during this deployment process.
 To deploy the H2H scenario, first navigate to the [netconf-scenarios/h2h](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/netconf-scenarios/h2h) directory. This directory contains the docker-compose.yml file that defines the H2H network and how the containers should be orchestrated. Once inside the directory, execute the following command to launch the scenario:
@@ -53,7 +59,7 @@ docker-compose up
 # Add Netconf Devices (Agents)
 Once the network scenarios (H2H or G2G) are deployed, the next step is to configure the Netconf devices (agents) so that the ONOS controller can manage them. This requires providing ONOS with information about how to connect to each device, including details like IP address, port, username, and password. Additionally, you need to specify which driver ONOS should use to interact with the device.
 
-> [!IMPORTANT]
+> [!WARNING]
 >Each scenario (H2H or G2G) has its own netconf-cfg.json configuration file, located within the respective scenario folder. Make sure to use the correct configuration file depending on the scenario you are deploying.
 
 Once you are in the appropriate folder, you can send the Netconf configuration to ONOS by running the following curl command:
