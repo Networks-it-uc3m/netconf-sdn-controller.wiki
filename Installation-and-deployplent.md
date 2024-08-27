@@ -28,7 +28,6 @@ docker build -t onos_ccips:latest .
 ```
 > [!NOTE]
 > The ONOS image used is based on version 2.7-latest. The Dockerfile is designed to include the .oar file for the CCIPS application, while also setting an entrypoint that runs a script when the container is started. This script ensures that all necessary Netconf bundles are loaded, and the CCIPS application is installed and activated within ONOS automatically.
-
 ### Agent
 To build the standalone agent image, navigate to the [build/Agent](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Agent) directory and run:
 ```bash
