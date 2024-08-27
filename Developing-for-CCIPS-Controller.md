@@ -1,4 +1,3 @@
-# Developing for CCIPS Controller
 This page provides an overview of how to contribute to the development of the CCIPS controller. Whether you want to fix bugs, add new features, or optimize the existing codebase, this guide will help you get started.
 ## Prerequisites
 * Java Development Kit (JDK) version 8 or higher (required for ONOS development).
