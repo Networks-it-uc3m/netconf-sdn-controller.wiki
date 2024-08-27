@@ -1,8 +1,12 @@
 # Open points
-1. Compatibility with Other Protocols
+1. Compatibility with other Protocols
 
-While the current system focuses on managing devices using the Netconf protocol, a key open point is evaluating the compatibility and integration of additional protocols like **OpenFlow**. This would allow not only the management of security configurations but also broader network administration tasks, such as routing and traffic control. By incorporating OpenFlow, the system could offer a more complete Software-Defined Networking (SDN) solution, handling both configuration management and network orchestration.
+Exploring the integration of OpenFlow to manage not only security configurations but also broader network administration, such as routing and traffic control, would enhance the current system’s capabilities.
 
 2. Enhanced Security with ENARX Agents
 
 Another important point is utilizing the certificates introduced via the REST API to encrypt keys and secure communications between the controller and agents. Implementing the ENARX version of the agents would enhance security further by leveraging certificate-based encryption to protect sensitive data during communications.
+
+3. IPsec Tunnel Visualization in ONOS GUI
+
+A potential enhancement is implementing visual representation of active IPsec tunnels in the ONOS GUI. This would provide a clear, real-time overview of the active tunnels, improving monitoring and management of secure communications between devices.
