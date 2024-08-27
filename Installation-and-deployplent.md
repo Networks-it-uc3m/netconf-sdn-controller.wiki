@@ -26,6 +26,8 @@ To build the ONOS Docker image, navigate to the [build/Onos](https://github.com/
 ```bash
 docker build -t onos_ccips:latest .
 ```
+> [!NOTE]
+> The ONOS image used is based on version 2.7-latest. The Dockerfile is designed to include the .oar file for the CCIPS application. Additionally, the Dockerfile sets an entrypoint that runs a script when the container is started. This script ensures that all necessary Netconf bundles are loaded, and it installs and activates the CCIPS application within ONOS automatically.
 
 ### Agent
 To build the standalone agent image, navigate to the [build/Agent](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Agent) directory and run:
@@ -33,7 +35,7 @@ To build the standalone agent image, navigate to the [build/Agent](https://githu
 docker build -t agent:latest .
 ```
 > [!NOTE]
-> Useful information that users should know, even when skimming content.
+>The Netopeer2 Netconf server, on which the agent is based, was initially incompatible with ONOS due to the use of different authentication algorithms during the SSH session establishment, which is required for Netconf communications. To resolve this issue, the version of the ssh-core library used by Netopeer2 had to be modified. This new version was uploaded to Docker Hub, and the agent's Dockerfile was updated to use the modified Netopeer2 image from Docker Hub to ensure compatibility with ONOS.
 # Deploy
 Once the Docker images are successfully built, you can move on to deploying the different network scenarios. Each scenario (H2H and G2G) represents different network configurations and use cases. The deployment is managed using docker-compose, which launches both the ONOS controller and the agents. Each component (ONOS and the agents) uses its own separate Docker image, ensuring that they are configured and run independently but are still able to communicate within the defined network.
 
