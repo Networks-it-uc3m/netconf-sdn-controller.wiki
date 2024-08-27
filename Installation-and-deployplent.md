@@ -32,41 +32,31 @@ docker-compose up
 ```
 
 # Add Netconf Devices (Agents)
+Once the network scenarios (H2H or G2G) are deployed, the next step is to configure the Netconf devices (agents) so that the ONOS controller can manage them. This requires providing ONOS with information about how to connect to each device, including details like IP address, port, username, and password. Additionally, you need to specify which driver ONOS should use to interact with the device.
+
+Each scenario (H2H or G2G) has its own netconf-cfg.json configuration file, located within the respective scenario folder. Make sure to use the correct configuration file depending on the scenario you are deploying:
+* For H2H: Navigate to the netconf-scenarios/h2h folder.
+* For G2G: Navigate to the netconf-scenarios/g2g folder.
+
+Once you are in the appropriate folder, you can send the Netconf configuration to ONOS by running the following curl command:
 ```bash
 curl -X POST -H "content-type:application/json" \
 http://localhost:8181/onos/v1/network/configuration \
 -d @netconf-cfg.json --user onos:rocks
 ```
-### netconf-cfg.json
+Here is an example of a netconf-cfg.json file that illustrates how to define a Netconf device for ONOS:
 ```json
 {
   "devices": {
-    "netconf:172.20.0.2:830": {
+    "netconf:<ip>:<port>": {
       "netconf": {
-        "ip": "172.20.0.2",
-        "port": 830,
-        "username": "netconf",
-        "password": "netconf",
-        "connect-timeout": 20,
-        "reply-timeout": 25
-
-},
+        "ip": "<ip>",
+        "port": <port>,
+        "username": "<username>",
+        "password": "<password>"
+      },
       "basic": {
-        "driver": "netconf"
-      }
-},
-    "netconf:172.20.0.3:830": {
-      "netconf": {
-        "ip": "172.20.0.3",
-        "port": 830,
-        "username": "netconf",
-        "password": "netconf",
-        "connect-timeout": 20,
-        "reply-timeout": 25
-
-},
-      "basic": {
-        "driver": "netconf"
+        "driver": "<driver-name>"
       }
     }
   }
