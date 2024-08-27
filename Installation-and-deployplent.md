@@ -1,39 +1,32 @@
 ## Installation and deployplent
 
-
+# Build docker images
+Before deploying the different network scenarios, it’s essential to build the required Docker images. This includes the ONOS image and the standalone agent images based on the Netopeer2 platform.
 ### Build the Onos Docker image
-To build the ONOS Docker image, navigate to the [build directory](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos) and run:
+To build the ONOS Docker image, navigate to the [build/Onos](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos) directory and run:
 ```bash
 docker build -t onos_ccips:latest .
 ```
 
-# New Netopeer2
-
-### Build the Netopeer2 Docker image
-```bash
-docker build -t juancarlosvillenmolina/netopeer2:1.0.0 .
-```
-
-### Push the image to Docker Hub
-```bash
-docker push juancarlosvillenmolina/netopeer2:1.0.0
-```
-
-# Standalone Agent from New Netopeer2
-
-### Changes made
-- CMakeLists
-- utils.c (add a ;)
-- Dockerfile
-
-
-### Build agent images
-To build the agent image, navigate to the [build directory]() and run:
+### Build Standalone Agent images from new Netopeer2 image:
+To build the agent image, navigate to the [build/Agent](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Agent) directory and run:
 ```bash
 docker build -t agent:latest .
 ```
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+# Deploy
+Once the Docker images are successfully built, you can move on to deploying the different network scenarios. Each scenario (H2H and G2G) represents different network configurations and use cases.
+## Deploy H2H (Host-to-host) scenario
+The Host-to-Host (H2H) scenario involves two host devices communicating directly with each other via ONOS and the Netopeer2 agents. The necessary Docker networks and exposed ports will be automatically configured during this deployment process.
+To deploy the H2H scenario, first navigate to the [netconf-scenarios/h2h](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/netconf-scenarios/h2h) directory. This directory contains the docker-compose.yml file that defines the H2H network and how the containers should be orchestrated. Once inside the directory, execute the following command to launch the scenario:
+```bash
+docker-compose up
+```
+## Deploy G2G (Gateway-to-Gateway)
+The Gateway-to-Gateway (G2G) scenario is designed to simulate communication between two gateways. Like the H2H scenario, the deployment process involves setting up Docker containers, configuring networks, and exposing the required ports for communication. To deploy the G2G scenario, navigate to the [netconf-scenarios/g2g](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/netconf-scenarios/g2g) directory. This directory contains the docker-compose.yml file specific to the G2G scenario.
 
-### Bring up the agents with Docker Compose
+To launch the G2G scenario, execute the following command:
 ```bash
 docker-compose up
 ```
@@ -182,5 +175,3 @@ docker exec -it agentspirs2 bash
 ```bash
 apt install tcpdump
 ```
-## Deploy H2H (Host-to-host) scenario
-## Deploy G2G (Gateway-to-Gateway)
