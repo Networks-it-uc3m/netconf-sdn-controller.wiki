@@ -2,11 +2,13 @@
 
 
 ### Build the Onos Docker image
+To build the ONOS Docker image, navigate to the [build directory](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build) and run:
 ```bash
-docker build -t onos_ccips:2.7.0 .
+docker build -t onos_ccips:latest .
 ```
 
 ### Run the Onos container
+After building the image, run the ONOS container, exposing several ports for communication:
 ```bash
 sudo docker run --rm --init --network=custom_bridge -p 8181:8181 -p 6640:6640 -p 8101:8101 -p 6633:6633 -p 6653:6653 -p 9876:9876 onos_ccips:2.7.0
 ```
@@ -39,7 +41,7 @@ docker network create custom_bridge
 
 ### Build agent images
 ```bash
-docker build -t agentspirs:1.0.0 .
+docker build -t agent:latest .
 ```
 
 
