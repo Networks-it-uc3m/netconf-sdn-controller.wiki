@@ -87,6 +87,7 @@ Here is an example of a netconf-cfg.json file that illustrates how to define a N
   }
 }
 ```
+# Managing IPsec Tunnels
 ## Create IPsec tunnel
 The next step is to establish an IPsec tunnel to secure communication between agents
 ### H2H
@@ -154,7 +155,7 @@ If you need to review all existing configurations stored in ONOS for IPsec tunne
 curl -X GET http://localhost:8181/onos/ccips -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-# Certificates
+# Managing Certificates
 Certificates play a key role in ensuring the security of communications between ONOS and the agents. Currently, the functionality to store certificates in ONOS is fully implemented, allowing you to manage and retrieve certificates via the REST API. However, the feature to use these certificates for encrypting keys and implementing the ENARX version of the agents is not yet available.
 
 ## Upload new certificate
