@@ -38,16 +38,21 @@ The code begins by injecting the NetconfController, which is then used to access
 
 ## Compilation and Testing Workflow
 ### Compiling and installing app
-tienes que estar en la carpeta que se ha creado 
+To compile and install the CCIPS app, navigate to the project directory and run:
 ```bash
 mvn clean install
 ```
+The installation of the CCIPS app and the activation of the necessary Netconf modules are automatically handled by the onos_critique.sh and setup_controller.sh scripts, which are included in the new [Dockerfile](https://github.com/Networks-it-uc3m/netconf-sdn-controller/blob/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos/Dockerfile) created for ONOS. However, if you prefer to run the basic ONOS 2.7.0 Docker image or execute it locally without Docker, follow these steps:
+1. Execute the script:
 ```bash
-COMMAND1="bundle:install -s mvn:org.yaml/snakeyaml/1.26"
-COMMAND2="bundle:install -s mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/2.11.0"
-
-./bin/onos-app localhost activate org.onosproject.netconf
-./bin/onos-app localhost activate org.onosproject.drivers.netconf
-
+./onos_critique.sh
+```
+2. Activate the required Netconf bundles:
+```bash
+/onos/tools/package/runtime/bin/onos-app localhost activate org.onosproject.netconf
+/onos/tools/package/runtime/bin/onos-app localhost activate org.onosproject.drivers.netconf
+```
+3. Install and activate the CCIPS app:
+```bash
 /onos/tools/package/runtime/bin/onos-app localhost install! target/ccipstest-app-1.0-SNAPSHOT.oar
 ```
