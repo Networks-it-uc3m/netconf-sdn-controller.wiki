@@ -8,8 +8,27 @@ This page provides an overview of how to contribute to the development of the CC
 ## Understanding Netconf in ONOS <img src="https://wiki.onosproject.org/favicon.ico" alt="ONOS Logo" width="30"/> 
 [link](https://wiki.onosproject.org/display/ONOS/NETCONF)
 
+Netconf (Network Configuration Protocol) is a critical part of the CCIPS controller that allows the ONOS controller to communicate and manage Netconf-capable devices. The following sections summarize the key classes and interfaces used for handling Netconf devices in ONOS, giving developers a clear understanding of how devices are tracked, connected, and managed.
+
+### Key Classes and Interfaces
+* **NetconfController.java**: tracks all the NETCONF devices, serves as a one stop for connecting and obtaining a device and (un)register listeners on device events.
+* **NetconfDevice.java**: represents a NETCONF capable device connected to the ONOS core with his own NetconfSession.
+* **NetconfSession.java**: Interface representing the transport connection to a Netconf device. It provides a single access point for performing operations such as get-config and edit-config.
+* **NetconfDeviceListener.java**:  Listens for device connection and disconnection events, notifying ONOS when a device becomes available or is removed.
+* **NetconfDeviceOutputEventListener.java**: Receives notifications and replies from the device, including errors, allowing ONOS to react to real-time device events.
+
 ![s](https://docs.google.com/drawings/d/1_MH8iTJ8Lm6uMcndp2m0AaX8aGaGSUVfqa0vxASsf4Q/pub?w=960&h=720)
 ## Creating a Test Application, REST API, and CLI for ONOS [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
+```bash
+@Reference(cardinality = ReferenceCardinality.MANDATORY)
+protected NetconfController deviceController;
+
+DeviceId new_device_1 = DeviceId.deviceId(uri_device_1);
+
+
+String uri_device_1 = "netconf:" + req.getNodes()[0].getIpControl() + ":830";
+```
+
 
 ### Creating a Test Application:
 ### Adding REST API:
