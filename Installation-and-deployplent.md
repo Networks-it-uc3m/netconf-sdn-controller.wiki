@@ -148,24 +148,8 @@ curl -X POST http://localhost:8181/onos/ccips \
 For the G2G scenario, the IPsec tunnel is created between two gateways. In this case, the request not only includes control and data IP addresses, but also the subnets between which the tunnel will be established.
 Submit the following HTTP POST request to establish the tunnel:
 ```bash
-curl -X POST http://localhost:8181/onos/ccips \
--H "Content-Type: application/json" \
--d '{
-  "ipData1": "172.20.0.2",
-  "ipControl1": "172.20.0.2",
-  "ipData2": "172.20.0.3",
-  "ipControl2": "172.20.0.3",
-  "encAlg": "des-cbc",
-  "intalg": "md5",
-  "nBytesSoft": "1000000",
-  "nPacketsSoft": "10000",
-  "nTimeSoft": "30",
-  "nTimeIdleSoft": "100000",
-  "nBytesHard": "20000000000",
-  "nPacketsHard": "200000000",
-  "nTimeHard": "3000000",
-  "nTimeIdleHard": "12000"
-}' -w "\n%{http_code}\n" --user onos:rocks
+curl --location 'http://localhost:8181/onos/ccipstest-app/sample/edit-netconf' -H "Content-Type: application/json" -d '{ "networkInternal1": "192.168.0.0/24","ipData1": "172.20.0.2", "ipControl1": "172.20.0.2","networkInternal2": "192.168.1.0/24", "ipData2": "172.20.0.3", "ipControl2": "172.20.0.3", "encAlg": "des-cbc", "intalg": "md5", "nBytesSoft": "0", "nPacketsSoft": "1000000", "nTimeSoft": "80", "nTimeIdleSoft": "10000", "nBytesHard": "100000", "nPacketsHard": "100000", "nTimeHard": "3000000", "nTimeIdleHard": "100000"}' --user onos:rocks
+
 ```
 
 ## Check ipsec tunnel configuration
