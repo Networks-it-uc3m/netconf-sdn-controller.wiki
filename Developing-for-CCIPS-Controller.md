@@ -32,22 +32,29 @@ newDeviceSession.editConfig(DatastoreId.datastore("running"), mode, CONFIGURATIO
 The code begins by injecting the NetconfController, which is then used to access the NetconfDevice through its URI, and once the device instance is retrieved, its session can be accessed to perform operations like editConfig to modify the device's configuration.
 
 # CCIPS APP
-## Creating Application, REST API, and CLI for ONOS [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
+## Creating Application, REST API, and CLI [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
 
 ### Creating App:
+```bash
 /onos/tools/dev/bin/onos-create-app app org.ccipstest ccipstest-app 1.0-SNAPSHOT org.ccipstest.app
 
 ### Adding REST API:
+```bash
 /onos/tools/dev/bin/onos-create-app cli org.ccipstest ccipstest-app 1.0-SNAPSHOT org.ccipstest.app
 
 ### Adding CLI Commands:
+```bash
 /onos/tools/dev/bin/onos-create-app rest org.ccipstest ccipstest-app 1.0-SNAPSHOT org.ccipstest.app
 
-## Compiling and installing app in ONOS
-
+## Compiling and installing app
+tienes que estar en la carpeta que se ha creado 
+```bash
 mvn clean install
-/onos/tools/package/runtime/bin/onos-app localhost install! target/ccipstest-app-1.0-SNAPSHOT.oar
+```
 
+```bash
+/onos/tools/package/runtime/bin/onos-app localhost install! target/ccipstest-app-1.0-SNAPSHOT.oar
+```
 ## Class Structure Overview    
 
 ## Compilation and Testing Workflow
