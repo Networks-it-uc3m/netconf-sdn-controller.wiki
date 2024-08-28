@@ -23,10 +23,12 @@ Netconf (Network Configuration Protocol) is a critical part of the CCIPS control
 @Reference(cardinality = ReferenceCardinality.MANDATORY)
 protected NetconfController deviceController;
 
-DeviceId new_device_1 = DeviceId.deviceId(uri_device_1);
+String uri_device_1 = "netconf:172.0.0.3:830";
+DeviceId new_device = DeviceId.deviceId(uri_device);
+NetconfSession newDeviceSession_1 = deviceController.getNetconfDevice(new_device).getSession();
+newDeviceSession.editConfig(DatastoreId.datastore("running"), mode, delSADXml);
 
 
-String uri_device_1 = "netconf:" + req.getNodes()[0].getIpControl() + ":830";
 ```
 
 
