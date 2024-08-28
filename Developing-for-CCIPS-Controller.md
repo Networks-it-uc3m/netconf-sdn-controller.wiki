@@ -32,8 +32,10 @@ newDeviceSession.editConfig(DatastoreId.datastore("running"), mode, CONFIGURATIO
 The code begins by injecting the NetconfController, which is then used to access the NetconfDevice through its URI, and once the device instance is retrieved, its session can be accessed to perform operations like editConfig to modify the device's configuration.
 
 # CCIPS APP
-
-
+COMMAND1="bundle:install -s mvn:org.yaml/snakeyaml/1.26"
+COMMAND2="bundle:install -s mvn:com.fasterxml.jackson.dataformat/jackson-dataformat-yaml/2.11.0"
+./bin/onos-app localhost activate org.onosproject.netconf
+./bin/onos-app localhost activate org.onosproject.drivers.netconf
 ## Class Structure Overview    
 
 ## Compilation and Testing Workflow
