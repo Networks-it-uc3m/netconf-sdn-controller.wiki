@@ -18,19 +18,20 @@ Netconf (Network Configuration Protocol) is a critical part of the CCIPS control
 * **NetconfDeviceOutputEventListener.java**: Receives notifications and replies from the device, including errors, allowing ONOS to react to real-time device events.
 
 ![s](https://docs.google.com/drawings/d/1_MH8iTJ8Lm6uMcndp2m0AaX8aGaGSUVfqa0vxASsf4Q/pub?w=960&h=720)
-## Creating a Test Application, REST API, and CLI for ONOS [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
-```bash
+
+The following code highlights the workflow in ONOS for interacting with a Netconf device. The key concept here is understanding how to access a NetconfSession and use it to perform various Netconf operations.
+```java
 @Reference(cardinality = ReferenceCardinality.MANDATORY)
 protected NetconfController deviceController;
 
-String uri_device_1 = "netconf:172.0.0.3:830";
+String uri_device = "netconf:172.0.0.3:830";
 DeviceId new_device = DeviceId.deviceId(uri_device);
-NetconfSession newDeviceSession_1 = deviceController.getNetconfDevice(new_device).getSession();
-newDeviceSession.editConfig(DatastoreId.datastore("running"), mode, delSADXml);
-
-
+NetconfSession newDeviceSession = deviceController.getNetconfDevice(new_device).getSession();
+newDeviceSession.editConfig(DatastoreId.datastore("running"), mode, CONFIGURATION_XML);
 ```
+The code begins by injecting the NetconfController, which is then used to access the NetconfDevice through its URI, and once the device instance is retrieved, its session can be accessed to perform operations like editConfig to modify the device's configuration.
 
+## Creating a Test Application, REST API, and CLI for ONOS [link](https://wiki.onosproject.org/display/ONOS15/Template+Application+Tutorial)
 
 ### Creating a Test Application:
 ### Adding REST API:
