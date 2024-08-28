@@ -87,9 +87,9 @@ Here is an example of a netconf-cfg.json file that illustrates how to define a N
   }
 }
 ```
-# Create IPsec tunnel
+## Create IPsec tunnel
 The next step is to establish an IPsec tunnel to secure communication between agents
-## H2H
+### H2H
 For the H2H scenario, an IPsec tunnel is created between two hosts. The HTTP POST request specifies both the control and data IP addresses. The control IP addresses are used for communication between ONOS and the agents, while the data IP addresses are the ones used for traffic between the hosts. Additionally, the request includes the encryption algorithm, integrity checks, and the soft and hard limits for data, packets, and time. Submit the following HTTP POST request to create the tunnel:
 ```bash
 curl -X POST http://localhost:8181/onos/ccips \
@@ -112,7 +112,7 @@ curl -X POST http://localhost:8181/onos/ccips \
 }' -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-## G2G
+### G2G
 For the G2G scenario, the IPsec tunnel is created between two gateways. In this case, the request not only includes control and data IP addresses, but also the subnets between which the tunnel will be established.
 Submit the following HTTP POST request to establish the tunnel:
 ```bash
@@ -136,19 +136,19 @@ curl -X POST http://localhost:8181/onos/ccips \
 }' -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Check ipsec tunnel configuration
+## Check ipsec tunnel configuration
  To check the status of an individual IPsec SA, use the following HTTP GET request by replacing {reqId} with the request ID of the specific tunnel:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Delete Ipsec SA
+## Delete Ipsec SA
 To remove or delete an existing IPsec Security Association, use the following HTTP DELETE request by providing the relevant {reqId}:
 ```bash
 curl -X DELETE http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-# Check stored configurations
+## Check stored configurations
 If you need to review all existing configurations stored in ONOS for IPsec tunnels and devices, you can retrieve them using the following HTTP GET request:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips -w "\n%{http_code}\n" --user onos:rocks
