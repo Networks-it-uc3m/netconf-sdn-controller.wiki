@@ -20,7 +20,7 @@ cp src/target/ccips-app-1.0-SNAPSHOT.oar build/Onos/
 ```
 
 # Build docker images
-Before deploying the different network scenarios, it’s essential to build the required Docker images. This includes the ONOS image and the standalone agent images based on the Netopeer2 platform.
+Before deploying the different network scenarios, it’s essential to build the required Docker images. This includes the ONOS image and the standalone agent image based on the Netopeer2 platform.
 ### Onos
 To build the ONOS Docker image, navigate to the [build/Onos](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos) directory and run:
 ```bash
