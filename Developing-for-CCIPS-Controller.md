@@ -54,5 +54,5 @@ The installation of the CCIPS app and the activation of the necessary Netconf mo
 ```
 3. Install and activate the CCIPS app:
 ```bash
-/onos/tools/package/runtime/bin/onos-app localhost install! target/ccipstest-app-1.0-SNAPSHOT.oar
+/onos/tools/package/runtime/bin/onos-app localhost install! target/ccips-app-1.0-SNAPSHOT.oar
 ```
