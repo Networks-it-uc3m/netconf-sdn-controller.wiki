@@ -87,6 +87,17 @@ Here is an example of a netconf-cfg.json file that illustrates how to define a N
   }
 }
 ```
+# Traffic Monitoring
+Before establishing the IPsec tunnels, it's important to monitor traffic between the routers to ensure that network communications are functioning correctly and to validate the behavior once the tunnels are established.
+1. Monitor Traffic on Router A
+```bash
+docker exec -it router-a tcpdump
+```
+2. Initiate Traffic on Router B
+```bash
+docker exec -it router-b ping 172.20.0.2
+```
+
 # Managing IPsec Tunnels
 ## Create IPsec tunnel
 The next step is to establish an IPsec tunnel to secure communication between agents
@@ -174,30 +185,4 @@ curl -X GET http://localhost:8181/onos/ccips/certificate/{Certificate_UUID} -w "
 To view a list of all certificates stored in ONOS, use the following command:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips/certificate -w "\n%{http_code}\n" --user onos:rocks
-```
-
-
-
-
-
-# Tunnel Test
-
-### Test connectivity between agents
-```bash
-docker exec -it agentspirs1 bash
-```
-```bash
-apt install iputils-ping
-```
-```bash
-ping [ip_agentspirs2]
-```
-
-
-### Capture packets with tcpdump
-```bash
-docker exec -it agentspirs2 bash
-```
-```bash
-apt install tcpdump
 ```
