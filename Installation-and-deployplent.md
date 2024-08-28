@@ -99,6 +99,24 @@ docker exec -it router-a tcpdump
 docker exec -it router-b ping 172.20.0.2
 ```
 ### G2G
+1. Configure Routing and Monitor Traffic on Router A
+```bash
+docker exec -it router-a bash
+ip route add 192.168.1.0/24 via 172.20.0.3
+tcpdump
+```
+2. Configure Routing and Monitor Traffic on Router B
+```bash
+docker exec -it router-b bash
+ip route add 192.168.0.0/24 via 172.20.0.2
+tcpdump
+```
+
+3. Initiate Traffic from Client Domain A
+```bash
+docker exec -it client-domainA sh
+ping 192.168.1.100
+```
 
 # Managing IPsec Tunnels
 ## Create IPsec tunnel
