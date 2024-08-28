@@ -89,6 +89,7 @@ Here is an example of a netconf-cfg.json file that illustrates how to define a N
 ```
 # Traffic Monitoring
 Before establishing the IPsec tunnels, it's important to monitor traffic between the routers to ensure that network communications are functioning correctly and to validate the behavior once the tunnels are established.
+### H2H
 1. Monitor Traffic on Router A
 ```bash
 docker exec -it router-a tcpdump
@@ -97,6 +98,7 @@ docker exec -it router-a tcpdump
 ```bash
 docker exec -it router-b ping 172.20.0.2
 ```
+### G2G
 
 # Managing IPsec Tunnels
 ## Create IPsec tunnel
