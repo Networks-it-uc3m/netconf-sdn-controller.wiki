@@ -42,7 +42,7 @@ To compile and install the CCIPS app, navigate to the project directory and run:
 ```bash
 mvn clean install
 ```
-The installation of the CCIPS app and the activation of the necessary Netconf modules are automatically handled by the onos_critique.sh and setup_controller.sh scripts, which are included in the new [Dockerfile](https://github.com/Networks-it-uc3m/netconf-sdn-controller/blob/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos/Dockerfile) created for ONOS. If you wish to directly use this Dockerfile with the included scripts, the only change required would be to replace the .oar file with the newly created one after modifying the code, as explained in this other page of the wiki: [Installation and deployment](https://github.com/Networks-it-uc3m/netconf-sdn-controller/wiki/Installation-and-deployplent#initial-setup-steps).
+The installation of the CCIPS app and the activation of the necessary Netconf modules are automatically handled by the onos_critique.sh and setup_controller.sh scripts, which are included in the new [Dockerfile](https://github.com/Networks-it-uc3m/netconf-sdn-controller/blob/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/build/Onos/Dockerfile) created for ONOS. If you wish to directly use this Dockerfile with the included scripts, the only change required would be to replace the .oar file with the newly created one after modifying the code, as explained in this other section of the wiki: [Initial Setup Steps](https://github.com/Networks-it-uc3m/netconf-sdn-controller/wiki/Installation-and-deployplent#initial-setup-steps).
 
 
 However, if you prefer to run the basic ONOS 2.7.0 Docker image or execute it locally without Docker, follow these steps:
