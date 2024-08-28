@@ -136,36 +136,43 @@ curl -X POST http://localhost:8181/onos/ccips \
 }' -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Check ipsec SA configuration
+### Check ipsec tunnel configuration
+ To check the status of an individual IPsec SA, use the following HTTP GET request by replacing {reqId} with the request ID of the specific tunnel:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
 ### Delete Ipsec SA
+To remove or delete an existing IPsec Security Association, use the following HTTP DELETE request by providing the relevant {reqId}:
 ```bash
 curl -X DELETE http://localhost:8181/onos/ccips/{reqId} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Check stored configurations
+# Check stored configurations
+If you need to review all existing configurations stored in ONOS for IPsec tunnels and devices, you can retrieve them using the following HTTP GET request:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips -w "\n%{http_code}\n" --user onos:rocks
 ```
 
 ```
 
-## Certificates
+# Certificates
+Certificates play a key role in ensuring the security of communications between ONOS and the agents. Currently, the functionality to store certificates in ONOS is fully implemented, allowing you to manage and retrieve certificates via the REST API. However, the feature to use these certificates for encrypting keys and implementing the ENARX version of the agents is not yet available.
 
-### Upload new certificate
+## Upload new certificate
+To upload a new certificate to ONOS, use the following HTTP POST request. Replace {Certificate_file} with the path to your certificate file:
 ```bash
 curl -X POST http://localhost:8181/onos/ccips/certificate -H "content-type:application/json" -d @{Certificate_file} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Check Certificate
+## Check Certificate
+To check the details of a specific certificate by its UUID, send an HTTP GET request:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips/certificate/{Certificate_UUID} -w "\n%{http_code}\n" --user onos:rocks
 ```
 
-### Check All Certificates
+## Check All Certificates
+To view a list of all certificates stored in ONOS, use the following command:
 ```bash
 curl -X GET http://localhost:8181/onos/ccips/certificate -w "\n%{http_code}\n" --user onos:rocks
 ```
