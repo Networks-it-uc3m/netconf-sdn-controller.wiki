@@ -33,15 +33,15 @@ The code begins by injecting the NetconfController, which is then used to access
 
 # CCIPS APP
 
-## Compiling and installing app
+
+## Class Structure Overview    
+
+## Compilation and Testing Workflow
+### Compiling and installing app
 tienes que estar en la carpeta que se ha creado 
 ```bash
 mvn clean install
 ```
-
 ```bash
 /onos/tools/package/runtime/bin/onos-app localhost install! target/ccipstest-app-1.0-SNAPSHOT.oar
 ```
-## Class Structure Overview    
-
-## Compilation and Testing Workflow
