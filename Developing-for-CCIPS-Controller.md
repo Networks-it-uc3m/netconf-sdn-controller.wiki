@@ -41,16 +41,17 @@ The installation of the CCIPS app and the activation of the necessary Netconf mo
 
 
 However, if you prefer to run the basic ONOS 2.7.0 Docker image or execute it locally without Docker, follow these steps:
-1. Execute the script:
+1. Launch the official ONOS 2.7.0 image or start ONOS locally following the official guide.
+2. Execute the script:
 ```bash
 ./onos_critique.sh
 ```
-2. Activate the required Netconf bundles:
+3. Activate the required Netconf bundles:
 ```bash
 /onos/tools/package/runtime/bin/onos-app localhost activate org.onosproject.netconf
 /onos/tools/package/runtime/bin/onos-app localhost activate org.onosproject.drivers.netconf
 ```
-3. Install and activate the CCIPS app:
+4. Install and activate the CCIPS app:
 ```bash
 /onos/tools/package/runtime/bin/onos-app localhost install! target/ccips-app-1.0-SNAPSHOT.oar
 ```
