@@ -49,6 +49,7 @@ To deploy the H2H scenario, first navigate to the [netconf-scenarios/h2h](https:
 ```bash
 docker-compose up
 ```
+![](https://github.com/Networks-it-uc3m/netconf-sdn-controller/blob/0d32413929ecf8314ce3d219f8ab964157e064e2/dockercompose_h2h.png)
 ## Deploy G2G (Gateway-to-Gateway)
 The Gateway-to-Gateway (G2G) scenario is designed to simulate communication between two gateways. Like the H2H scenario, the deployment process involves setting up Docker containers, configuring networks, and exposing the required ports for communication. To deploy the G2G scenario, navigate to the [netconf-scenarios/g2g](https://github.com/Networks-it-uc3m/netconf-sdn-controller/tree/4a477ea4fb024a4ef79ed42aaa6d8f9499adba8f/netconf-scenarios/g2g) directory. This directory contains the docker-compose.yml file specific to the G2G scenario.
 
@@ -56,7 +57,7 @@ To launch the G2G scenario, execute the following command:
 ```bash
 docker-compose up
 ```
-
+![](https://github.com/Networks-it-uc3m/netconf-sdn-controller/blob/0d32413929ecf8314ce3d219f8ab964157e064e2/dockercompose_g2g.png)
 # Add Netconf Devices (Agents)
 Once the network scenarios (H2H or G2G) are deployed, the next step is to configure the Netconf devices (agents) so that the ONOS controller can manage them. This requires providing ONOS with information about how to connect to each device, including details like IP address, port, username, and password. Additionally, you need to specify which driver ONOS should use to interact with the device.
 
