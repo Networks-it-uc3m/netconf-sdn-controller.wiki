@@ -1,9 +1,9 @@
 This page provides an overview of how to contribute to the development of the CCIPS controller. Whether you want to fix bugs, add new features, or optimize the existing codebase, this guide will help you get started.
 ## Prerequisites
 * Java Development Kit (JDK) version 8 or higher (required for ONOS development).
-* Maven for building the project.
-* Git for version control.
-* Docker for container management and testing.
+* Maven.
+* Git.
+* Docker.
 
 ## Understanding Netconf in ONOS <img src="https://wiki.onosproject.org/favicon.ico" alt="ONOS Logo" width="30"/> 
 [link](https://wiki.onosproject.org/display/ONOS/NETCONF)
@@ -33,11 +33,6 @@ The code begins by injecting the NetconfController, which is then used to access
 
 # CCIPS APP
 
-
-## Class Structure Overview    
-
-## Compilation and Testing Workflow
-### Compiling and installing app
 To compile and install the CCIPS app, navigate to the project directory and run:
 ```bash
 mvn clean install
@@ -59,3 +54,5 @@ However, if you prefer to run the basic ONOS 2.7.0 Docker image or execute it lo
 ```bash
 /onos/tools/package/runtime/bin/onos-app localhost install! target/ccips-app-1.0-SNAPSHOT.oar
 ```
+> [!NOTE]
+> It is important to activate the app before loading the netconf-cfg.json file into ONOS.
