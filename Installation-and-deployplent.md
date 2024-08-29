@@ -16,7 +16,7 @@ mvn clean install
 4. Copy the ccips-app-1.0-SNAPSHOT.oar file from the **/target** directory to the **/build/Onos** directory. This is where the Docker image for ONOS will pick it up for internal installation.
 ```bash
 rm -f build/Onos/ccips-app-1.0-SNAPSHOT.oar
-cp src/target/ccips-app-1.0-SNAPSHOT.oar build/Onos/
+cp target/ccips-app-1.0-SNAPSHOT.oar build/Onos/
 ```
 
 # Build docker images
